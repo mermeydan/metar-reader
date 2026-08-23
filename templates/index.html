@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>METAR Reader</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>METAR Reader</h1>
+      <p class="subtitle">Look up and decode the latest airport weather report</p>
+    </header>
+
+    <form class="search-form" method="post">
+      <label for="station_code">ICAO airport code</label>
+      <div class="search-row">
+        <input
+          type="text"
+          id="station_code"
+          name="station_code"
+          value="{{ station_code }}"
+          placeholder="e.g. KJFK, EGLL, RJTT"
+          maxlength="4"
+          autocomplete="off"
+          autofocus
+        >
+        <button type="submit">Get METAR</button>
+      </div>
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if raw_metar %}
+      <section class="raw-metar">
+        <h2>Raw report</h2>
+        <code>{{ raw_metar }}</code>
+      </section>
+    {% endif %}
+
+    {% if decoded %}
+      <section class="decoded">
+        <div class="decoded-title">
+          <h2>{{ decoded.station_id }} &mdash; {{ decoded.observed }}</h2>
+          {% if decoded.flight_category %}
+            <span class="badge badge-{{ decoded.flight_category|lower }}">{{ decoded.flight_category }}</span>
+          {% endif %}
+        </div>
+        <p class="report-type">{{ decoded.report_type }}</p>
+
+        <dl class="grid">
+          <div>
+            <dt>Wind</dt>
+            <dd>{{ decoded.wind }}</dd>
+          </div>
+          <div>
+            <dt>Visibility</dt>
+            <dd>{{ decoded.visibility }}</dd>
+          </div>
+          <div>
+            <dt>Weather</dt>
+            <dd>{{ decoded.weather }}</dd>
+          </div>
+          <div>
+            <dt>Sky condition</dt>
+            <dd>{{ decoded.sky }}</dd>
+          </div>
+          <div>
+            <dt>Temperature</dt>
+            <dd>
+              {% if decoded.temperature_c is not none %}
+                {{ decoded.temperature_c }}&deg;C ({{ decoded.temperature_f }}&deg;F)
+              {% else %}
+                Not reported
+              {% endif %}
+            </dd>
+          </div>
+          <div>
+            <dt>Dew point</dt>
+            <dd>
+              {% if decoded.dewpoint_c is not none %}
+                {{ decoded.dewpoint_c }}&deg;C ({{ decoded.dewpoint_f }}&deg;F)
+              {% else %}
+                Not reported
+              {% endif %}
+            </dd>
+          </div>
+          <div>
+            <dt>Altimeter</dt>
+            <dd>
+              {% if decoded.altimeter_inhg is not none %}
+                {{ decoded.altimeter_inhg }} inHg ({{ decoded.altimeter_hpa }} hPa)
+              {% else %}
+                Not reported
+              {% endif %}
+            </dd>
+          </div>
+          {% if decoded.remarks %}
+            <div class="remarks">
+              <dt>Remarks</dt>
+              <dd>{{ decoded.remarks }}</dd>
+            </div>
+          {% endif %}
+        </dl>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
