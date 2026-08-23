@@ -43,7 +43,7 @@ This app turns that into something like:
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/<your-username>/metar-reader.git
+   git clone https://github.com/mermeydan/metar-reader.git
    cd metar-reader
    ```
 
