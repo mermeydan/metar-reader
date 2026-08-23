@@ -75,17 +75,30 @@ This app turns that into something like:
 
    Navigate to [http://127.0.0.1:5000](http://127.0.0.1:5000), enter an ICAO airport code, and submit.
 
+## Running tests
+
+The test suite mocks the network call to aviationweather.gov with canned METAR reports, so tests run offline and exercise the real decoding logic against known conditions (VFR, MVFR, IFR, LIFR, calm wind, invalid input, and upstream failures).
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
 ## Project structure
 
 ```
 .
-├── app.py              # Flask routes and request handling
+├── app.py               # Flask routes and request handling
 ├── metar_utils.py       # METAR fetching and decoding logic
 ├── templates/
-│   └── index.html      # Search form and results page
+│   └── index.html       # Search form and results page
 ├── static/
-│   └── style.css       # Page styling
-└── requirements.txt     # Python dependencies
+│   └── style.css        # Page styling
+├── tests/
+│   └── test_app.py      # Test suite
+├── conftest.py           # Shared pytest fixtures
+├── requirements.txt      # Runtime dependencies
+└── requirements-dev.txt  # Runtime + test dependencies
 ```
 
 ## Tech stack
